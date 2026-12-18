@@ -124,7 +124,7 @@ const atualizarPontuacao = () => {
                 // Entra Yoshi, troca música e aumenta hitbox
                 mario.src = './img/super-mario-world-yoshi.gif';
                 mario.style.width = '150px';
-                hitboxWidth = 12; // Ajuste para o Yoshi
+                hitboxWidth = 150; // Ajuste para o Yoshi
                 
                 // Não pausa backgroundMusic, abaixa volume e toca yoshiSound
                 backgroundMusic.volume = 0.1; 
@@ -135,7 +135,7 @@ const atualizarPontuacao = () => {
                 // Fase 3 a 6: Entram Mario e Luigi juntos e aumenta hitbox
                 mario.src = './img/super-mario-world-yoshi.gif'; 
                 mario.style.width = '180px'; 
-                hitboxWidth = 170; // Ajuste para a dupla (mais largo)
+                hitboxWidth = 120; // Ajuste para a dupla (mais largo)
                 
                 // Volta volume normal do backgroundMusic e pausa yoshiSound
                 backgroundMusic.volume = 0.5;
