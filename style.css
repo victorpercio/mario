@@ -47,7 +47,7 @@ body, html {
 
 /* Garante que o Yoshi fique bem posicionado se a imagem for diferente */
 .mario[src*="yoshi"] {
-    width: 160px;
+    width: 120px;
 }
 
 .pipe {
