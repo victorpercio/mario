@@ -5,6 +5,13 @@ const gameBoard = document.getElementById('gameBoard');
 const restartButton = document.getElementById('restartButton');
 const pontosDisplay = document.getElementById('pontos');
 const faseDisplay = document.getElementById('fase');
+const moeda = document.querySelector('.moeda');
+const moedasDisplay = document.getElementById('moedas');
+
+// Imagens novas
+const IMG_PIPE = './img/pipe.png';
+const IMG_BALA = './img/novas funcoes/bullet.png';
+const IMG_AGACHADO = './img/novas funcoes/mario-agachado.png';
 
 // Sons
 const jumpSound = new Audio('./mp3/maro-jump-sound-effect_1.mp3');
@@ -28,6 +35,21 @@ let fase = 1;
 let pontosAtivos = true;
 let hitboxWidth = 120; // Largura padrão de colisão para o Mario sozinho
 let gamePaused = false;
+let moedas = 0;
+let agachado = false;
+
+// Guarda a imagem "normal" do personagem para voltar depois de agachar
+let imagemNormal = './img/mario.gif';
+let larguraNormal = '150px';
+
+const trocarPersonagem = (src, largura) => {
+    imagemNormal = src;
+    larguraNormal = largura;
+    if (!agachado) {
+        mario.src = src;
+        mario.style.width = largura;
+    }
+};
 
 // Inicia música clássica no começo
 const iniciarMusica = () => {
@@ -38,9 +60,10 @@ const iniciarMusica = () => {
 document.addEventListener('keydown', iniciarMusica);
 document.addEventListener('click', iniciarMusica);
 
-// Pulo
-const jump = () => {
+// Pulo (qualquer tecla, menos seta para baixo)
+const jump = (e) => {
     if (!pontosAtivos) return;
+    if (e.key === 'ArrowDown' || agachado) return;
     if (!mario.classList.contains('jump')) {
         mario.classList.add('jump');
         jumpSound.currentTime = 0;
@@ -49,6 +72,39 @@ const jump = () => {
     }
 };
 document.addEventListener('keydown', jump);
+
+// Agachar (seta para baixo) - serve para desviar da bala
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowDown' || !pontosAtivos) return;
+    if (agachado || mario.classList.contains('jump')) return;
+    agachado = true;
+    mario.src = IMG_AGACHADO;
+    mario.style.width = '70px';
+});
+
+document.addEventListener('keyup', (e) => {
+    if (e.key !== 'ArrowDown' || !agachado) return;
+    agachado = false;
+    if (!pontosAtivos) return; // não troca a imagem de game over
+    mario.src = imagemNormal;
+    mario.style.width = larguraNormal;
+});
+
+// A cada passagem o obstáculo pode virar cano ou bala (a partir da fase 3)
+pipe.addEventListener('animationiteration', () => {
+    if (fase >= 3 && Math.random() < 0.35) {
+        pipe.src = IMG_BALA;
+        pipe.classList.add('bala');
+    } else {
+        pipe.src = IMG_PIPE;
+        pipe.classList.remove('bala');
+    }
+});
+
+// A moeda reaparece a cada passagem
+moeda.addEventListener('animationiteration', () => {
+    moeda.style.visibility = 'visible';
+});
 
 const atualizarClima = () => {
     gameBoard.classList.remove('day', 'night', 'rainy', 'cloudy');
@@ -66,8 +122,12 @@ const ajustarVelocidadeDoCano = () => {
     const novaDuracao = Math.max(0.4, 1.8 - (fase - 1) * 0.15);
     pipe.style.animation = 'none';
     pipe.style.right = '-80px';
+    moeda.style.animation = 'none';
     setTimeout(() => {
         pipe.style.animation = `pipe-animation ${novaDuracao}s infinite linear`;
+        // Moeda anda junto, sempre meia tela atrás do obstáculo
+        moeda.style.animation = `pipe-animation ${novaDuracao}s ${-novaDuracao / 2}s infinite linear`;
+        moeda.style.visibility = 'visible';
     }, 10);
 };
 
@@ -90,6 +150,7 @@ const atualizarPontuacao = () => {
                 // Pausar tudo
                 pipe.style.display = 'none';
                 pipe.style.animationPlayState = 'paused';
+                moeda.style.display = 'none';
                 clouds.style.animationPlayState = 'paused';
                 mario.style.animationPlayState = 'paused';
                 
@@ -122,8 +183,7 @@ const atualizarPontuacao = () => {
             // --- LÓGICA DE TRANSIÇÃO DE FASES ---
             if (fase === 2) {
                 // Entra Yoshi, troca música e aumenta hitbox
-                mario.src = './img/super-mario-world-yoshi.gif';
-                mario.style.width = '120px';
+                trocarPersonagem('./img/super-mario-world-yoshi.gif', '120px');
                 hitboxWidth = 150; // Ajuste para o Yoshi
                 
                 // Não pausa backgroundMusic, abaixa volume e toca yoshiSound
@@ -133,8 +193,7 @@ const atualizarPontuacao = () => {
             } 
             else if (fase >= 3 && fase < 7) {
                 // Fase 3 a 6: Entram Mario e Luigi juntos e aumenta hitbox
-                mario.src = './img/super-mario-world-yoshi.gif'; 
-                mario.style.width = '120px'; 
+                trocarPersonagem('./img/super-mario-world-yoshi.gif', '120px');
                 hitboxWidth = 120; // Ajuste para a dupla (mais largo)
                 
                 // Volta volume normal do backgroundMusic e pausa yoshiSound
@@ -143,8 +202,7 @@ const atualizarPontuacao = () => {
             }
             else if (fase === 7) {
                 // Fase 7: Volta ao Mario normal
-                mario.src = './img/mario.gif'; // Assumindo a imagem normal do Mario
-                mario.style.width = '150px';
+                trocarPersonagem('./img/mario.gif', '150px');
                 hitboxWidth = 120; // Volta ao padrão
                 
                 // Volta volume normal e pausa yoshiSound
@@ -176,12 +234,30 @@ const loop = setInterval(() => {
     const pipePosition = pipe.offsetLeft;
     const marioPosition = +window.getComputedStyle(mario).bottom.replace('px', '');
 
+    // Pegar moeda: se o Mario encostar na moeda
+    if (moeda.style.visibility !== 'hidden') {
+        const m = mario.getBoundingClientRect();
+        const c = moeda.getBoundingClientRect();
+        const encostou = m.left < c.right && m.right > c.left && m.top < c.bottom && m.bottom > c.top;
+        if (encostou) {
+            moeda.style.visibility = 'hidden';
+            moedas++;
+            if (moedasDisplay) moedasDisplay.textContent = String(moedas);
+        }
+    }
+
     // Verifica colisão usando o hitboxWidth dinâmico
-    if (pipePosition <= hitboxWidth && pipePosition > 0 && marioPosition < 80) {
+    const ehBala = pipe.classList.contains('bala');
+    const passando = pipePosition <= hitboxWidth && pipePosition > 0;
+    const bateuNoCano = !ehBala && passando && marioPosition < 80;
+    const bateuNaBala = ehBala && passando && !agachado;
+
+    if (bateuNoCano || bateuNaBala) {
         pontosAtivos = false;
         
         pipe.style.animation = 'none';
         pipe.style.left = `${pipePosition}px`;
+        moeda.style.animation = 'none';
 
         mario.style.animation = 'none';
         mario.style.bottom = `${marioPosition}px`;
@@ -201,4 +277,4 @@ const loop = setInterval(() => {
 
 if (restartButton) {
     restartButton.addEventListener('click', () => window.location.href = 'start.html');
-}
+}
