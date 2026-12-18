@@ -78,7 +78,7 @@ const atualizarPontuacao = () => {
         pontos++;
         if (pontosDisplay) pontosDisplay.textContent = String(pontos);
 
-        if (pontos % 10=== 0) {
+        if (pontos % 200=== 0) {
             fase++;
             if (faseDisplay) faseDisplay.textContent = String(fase);
         
