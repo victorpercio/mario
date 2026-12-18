@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Mario - Start</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(#87CEEB, #98FB98);
+            color: white;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        p {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.5em;
+            background-color: #FF4500;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #8B0000;
+            transition: all 0.2s;
+        }
+        button:hover {
+            background-color: #FF6347;
+        }
+        button:active {
+            box-shadow: none;
+            transform: translateY(5px);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+    </nav>
+    <h1>Super Mario Bros</h1>
+    <p>Pronto para a aventura? Pule pelos canos e salve a princesa!</p>
+    <button onclick="startGame()">Jogar</button>
+    <script>
+        function startGame() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

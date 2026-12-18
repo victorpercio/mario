@@ -4,9 +4,16 @@
     box-sizing: border-box;
 }
 
-.game-board {
+body, html {
     width: 100%;
-    height: 500px;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.game-board {
+    width: 100vw;
+    height: 100vh;
     border-bottom: 15px solid rgb(8, 149, 24);
     margin: 0 auto;
     position: relative;
@@ -15,33 +22,20 @@
 }
 
 /* Climas */
-.game-board.day {
-    background: linear-gradient(#156c8f, #adccd8); /* Dia */
-}
-
-.game-board.night {
-    background: linear-gradient(#000428, #004e92); /* Noite */
-}
-
-.game-board.rainy {
-    background: linear-gradient(#3a3a3a, #7f8c8d); /* Chuva */
-}
+.game-board.day { background: linear-gradient(#156c8f, #adccd8); }
+.game-board.night { background: linear-gradient(#000428, #004e92); }
+.game-board.rainy { background: linear-gradient(#3a3a3a, #7f8c8d); }
+.game-board.cloudy { background: linear-gradient(#5a5a5a, #9a9a9a); }
 
 .game-board.rainy::after {
     content: '';
     position: absolute;
     top: 0; left: 0;
     width: 100%; height: 100%;
-    background: url('../img/rain.gif') center / cover no-repeat;
+    background: url('../img/placidplace-drops-13474_256.gif') center / cover no-repeat;
     pointer-events: none;
     z-index: 0;
     opacity: 0.3;
-    transition: opacity 1s ease;
-}
-
-.game-board:not(.rainy)::after {
-    opacity: 0;
-    transition: opacity 1s ease;
 }
 
 .mario {
@@ -51,39 +45,84 @@
     z-index: 1;
 }
 
+/* Garante que o Yoshi fique bem posicionado se a imagem for diferente */
+.mario[src*="yoshi"] {
+    width: 160px;
+}
+
 .pipe {
     position: absolute;
     bottom: 0;
     width: 80px;
-    animation: pipe-animation var(--pipe-speed, 1.5s) infinite linear;
-    transition: animation-duration 0.5s ease; /* deixa suave a mudança */
+    animation: pipe-animation 1.5s infinite linear;
 }
-
 
 .clouds {
     position: absolute;
     width: 550px;
     animation: clouds-animation 20s linear infinite;
-    top: 50px;
+    top: 5vh;
     z-index: 0;
 }
 
-.jump {
-    animation: jump 500ms ease-out;
+.score-board {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: white;
+    font-size: 24px;
+    font-family: Arial, sans-serif;
+    z-index: 2;
 }
 
+#restartButton {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px 40px;
+    background-color: #060aff;
+    color: rgb(224, 214, 214);
+    border: 4px solid #0fecd2;
+    border-radius: 15px;
+    font-size: 24px;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 10px 0 #95271d;
+}
+
+#restartButton:active {
+    box-shadow: none;
+    transform: translate(-50%, -45%);
+}
+
+#finalScene {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.jump { animation: jump 500ms ease-out; }
+
 @keyframes pipe-animation {
-    from {
-        right: -80%;
-    }
-    to {
-        right: 100%;
-    }
+    from { right: -80px; }
+    to { right: 100%; }
 }
 
 @keyframes jump {
     0% { bottom: 0; }
-    40%, 50%, 60% { bottom: 180px; }
+    40%, 50%, 60% { bottom: 20vh; }
     100% { bottom: 0; }
 }
 
@@ -102,8 +141,3 @@
     font-family: Arial, sans-serif;
     z-index: 2;
 }
-
-.score-board h2 {
-    margin: 5px 0;
-}
-
