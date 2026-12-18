@@ -57,6 +57,21 @@ body, html {
     animation: pipe-animation 1.5s infinite linear;
 }
 
+/* Quando o obstáculo vira bala: voa na altura da cabeça, tem que abaixar */
+.pipe.bala {
+    bottom: 75px;
+    width: 90px;
+}
+
+/* Moeda: fica no alto, só pega pulando */
+.moeda {
+    position: absolute;
+    bottom: calc(20vh + 100px);
+    width: 40px;
+    z-index: 1;
+    animation: pipe-animation 1.5s -0.75s infinite linear;
+}
+
 .clouds {
     position: absolute;
     width: 550px;
@@ -68,7 +83,6 @@ body, html {
 .score-board {
     position: absolute;
     top: 20px;
-    right: 20px;
     color: white;
     font-size: 24px;
     font-family: Arial, sans-serif;
@@ -140,4 +154,4 @@ body, html {
     border-radius: 10px;
     font-family: Arial, sans-serif;
     z-index: 2;
-}
+}
