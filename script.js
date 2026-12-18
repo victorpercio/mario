@@ -82,7 +82,7 @@ const atualizarPontuacao = () => {
             fase++;
             if (faseDisplay) faseDisplay.textContent = String(fase);
         
-            if (fase === 10) {
+            if (fase === 200) {
                 // Fase final: cena com vídeo - PAUSE GERAL
                 pontosAtivos = false;
                 gamePaused = true;
