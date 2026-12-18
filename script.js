@@ -78,11 +78,11 @@ const atualizarPontuacao = () => {
         pontos++;
         if (pontosDisplay) pontosDisplay.textContent = String(pontos);
 
-        if (pontos % 0 === 200) {
+        if (pontos % 200 === ) {
             fase++;
             if (faseDisplay) faseDisplay.textContent = String(fase);
         
-            if (fase === 200) {
+            if (fase === 10) {
                 // Fase final: cena com vídeo - PAUSE GERAL
                 pontosAtivos = false;
                 gamePaused = true;
