@@ -124,7 +124,7 @@ const atualizarPontuacao = () => {
                 // Entra Yoshi, troca música e aumenta hitbox
                 mario.src = './img/super-mario-world-yoshi.gif';
                 mario.style.width = '150px';
-                hitboxWidth = 150; // Ajuste para o Yoshi
+                hitboxWidth = 12; // Ajuste para o Yoshi
                 
                 // Não pausa backgroundMusic, abaixa volume e toca yoshiSound
                 backgroundMusic.volume = 0.1; 
