@@ -90,9 +90,17 @@ document.addEventListener('keyup', (e) => {
     mario.style.width = larguraNormal;
 });
 
-// A cada passagem o obstáculo pode virar cano ou bala (a partir da fase 3)
+// A cada passagem o obstáculo sorteia: cano ou bala (desde a fase 1)
+// Nunca vem o mesmo mais de 2 vezes seguidas, pra variar
+let repeticoes = 0;
+let ultimoFoiBala = false;
 pipe.addEventListener('animationiteration', () => {
-    if (fase >= 3 && Math.random() < 0.35) {
+    let virarBala = Math.random() < 0.4;
+    if (repeticoes >= 2) virarBala = !ultimoFoiBala;
+    repeticoes = (virarBala === ultimoFoiBala) ? repeticoes + 1 : 1;
+    ultimoFoiBala = virarBala;
+
+    if (virarBala) {
         pipe.src = IMG_BALA;
         pipe.classList.add('bala');
     } else {
