@@ -15,7 +15,7 @@ const backgroundMusic = new Audio('./mp3/mario_bros.mp3');
 backgroundMusic.loop = true;
 backgroundMusic.volume = 0.5;
 
-const faseSound = new Audio('./mp3/level-up.mp3');
+const faseSound = new Audio('./mp3/01-power-up-mario.mp3');
 
 const yeahooSound = new Audio('./mp3/yeahoo.mp3');
 
